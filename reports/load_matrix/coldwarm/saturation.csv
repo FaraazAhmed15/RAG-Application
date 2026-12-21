@@ -1,0 +1,5 @@
+user_class,fake_llm_latency_ms,workers,users,reason
+cold,800.0,1,10,error_rate 0.026 > 1%
+cold,800.0,2,5,error_rate 0.054 > 1%
+warm,800.0,1,,not saturated within tested user counts
+warm,800.0,2,,not saturated within tested user counts

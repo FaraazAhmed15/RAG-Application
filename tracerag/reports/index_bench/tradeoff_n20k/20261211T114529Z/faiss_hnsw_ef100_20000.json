@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-12-11T11:51:31.360454+00:00",
+  "index": "faiss_hnsw@ef100",
+  "n": 20000,
+  "status": "ok",
+  "environment": {
+    "cpu_model": "unknown",
+    "cores": 2,
+    "ram_gb": 3.9,
+    "os": "Linux 5.10.134-013.15.kangaroo.al8.x86_64",
+    "python": "3.12.16",
+    "numpy": "2.1.3",
+    "faiss": "1.16.1",
+    "git_commit": "bae82c19b88b626ec945599b07690f54bc95c2be"
+  },
+  "parameters": {
+    "M": 16,
+    "efc": 200,
+    "seed": 42,
+    "k": 10,
+    "cluster_std": 0.05,
+    "clusters": 50,
+    "ef": 100
+  },
+  "result": {
+    "index": "faiss_hnsw@ef100",
+    "status": "ok",
+    "vectors_inserted": 19800,
+    "build_seconds": 3.0999661490004655,
+    "build_peak_rss_mb": 250.90234375,
+    "steady_rss_mb": 250.90234375,
+    "index_size_bytes": 33268250,
+    "recall": 0.9965,
+    "latency_p50_ms": 0.11666900036289007,
+    "latency_p95_ms": 0.14905169955454767,
+    "latency_p99_ms": 0.1562280096186441,
+    "qps": 8238.248498808804,
+    "build_seconds_minmax": [
+      3.095847653000419,
+      3.104084645000512
+    ],
+    "recall_minmax": [
+      0.9965,
+      0.9965
+    ],
+    "error": null
+  }
+}

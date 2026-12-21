@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracerag"
+version = "0.1.0"
+description = "From-scratch RAG engine (HNSW + BM25 + hybrid fusion) with built-in evaluation and failure labeling."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "sentence-transformers",
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "pydantic-settings",
+    "pypdf",
+    "beautifulsoup4",
+    "prometheus-client",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+    "locust",
+    "psutil",
+    "streamlit",
+    "matplotlib",
+]
+bench = ["faiss-cpu"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+# app.py is the thin Streamlit UI: untyped streamlit decorators, excluded by design
+exclude = 'src/tracerag/dashboards/app\.py'
+
+[[tool.mypy.overrides]]
+module = ["bs4", "sentence_transformers", "torch", "streamlit", "altair", "pandas"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

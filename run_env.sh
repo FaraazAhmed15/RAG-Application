@@ -1,0 +1,5 @@
+export TRACERAG_API_KEYS=testkey
+export TRACERAG_USE_FAKES=false
+export TRACERAG_USE_FAKES_FOR_LLM_ONLY=false
+export TRACERAG_LLM_NAME=gemma3:4b
+export TRACERAG_LLM_TIMEOUT_S=180

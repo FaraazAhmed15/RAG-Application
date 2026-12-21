@@ -1,0 +1,11 @@
+{
+  "index_version": "fe6b6d96b952c2a7",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "vector_type": "BruteForceIndex",
+  "n_docs": 80,
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "created_at": "2026-12-11T11:59:07.260948+00:00"
+}

@@ -1,0 +1,63 @@
+# Phase 6E sharded demo: router (normal API) + 2 shard containers, same image.
+#
+# One-time setup (split the existing corpus + index into 2 shard dirs; the
+# data volume must already hold /data/db/tracerag.db and /data/index.*):
+#   docker compose -f docker-compose.shards.yml run --rm router \
+#     python -m tracerag.shard.split --db /data/db/tracerag.db \
+#       --index-dir /data/index --n-shards 2 --out /data/shards
+# Then: docker compose -f docker-compose.shards.yml up
+#
+# TRACERAG_INTERNAL_API_KEY must be set in .env (shared by router + shards).
+services:
+  shard-0:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: runtime-api
+    image: tracerag-api:0.1.0
+    env_file: .env
+    environment:
+      TRACERAG_ROLE: shard
+      TRACERAG_PORT: "8001"
+      TRACERAG_INDEX_DIR: /data/shards/shard-0/index # bundle base for this shard
+      TRACERAG_DB_PATH: /data/db/tracerag.db
+    volumes:
+      - tracerag-data:/data
+    restart: unless-stopped
+
+  shard-1:
+    image: tracerag-api:0.1.0
+    env_file: .env
+    environment:
+      TRACERAG_ROLE: shard
+      TRACERAG_PORT: "8001"
+      TRACERAG_INDEX_DIR: /data/shards/shard-1/index
+      TRACERAG_DB_PATH: /data/db/tracerag.db
+    volumes:
+      - tracerag-data:/data
+    restart: unless-stopped
+    depends_on:
+      - shard-0
+
+  router:
+    image: tracerag-api:0.1.0
+    env_file: .env
+    environment:
+      # sharded mode: the router embeds queries and fans out to the shards;
+      # it needs the store (citations) but no local index bundle.
+      TRACERAG_SHARDS: http://shard-0:8001,http://shard-1:8001
+      TRACERAG_DB_PATH: /data/db/tracerag.db
+      TRACERAG_INDEX_DIR: /data/index
+    ports:
+      - "8000:8000"
+    volumes:
+      - tracerag-data:/data
+      - model-cache:/home/tracerag/.cache # embedder weights live in the router
+    restart: unless-stopped
+    depends_on:
+      - shard-0
+      - shard-1
+
+volumes:
+  tracerag-data:
+  model-cache:

@@ -1,0 +1,5 @@
+index,n,status,build_seconds,build_seconds_min,build_seconds_max,build_peak_rss_mb,steady_rss_mb,index_size_bytes,recall,recall_min,recall_max,latency_p50_ms,latency_p95_ms,latency_p99_ms,qps,vectors_inserted,error
+brute@ef50,1000,ok,0.003,0.002,0.003,64.0,64.0,1235456,0.9995,0.9995,0.9995,0.042,0.062,0.077,22336.0,800,
+hnsw@ef50,1000,ok,1.302,1.297,1.306,76.0,76.0,1295181,0.9995,0.9995,0.9995,0.499,0.532,0.547,2000.6,800,
+faiss_flat@ef50,1000,ok,0.001,0.001,0.001,77.5,77.5,1228845,0.9990,0.9990,0.9990,0.030,0.047,0.063,32422.1,800,
+faiss_hnsw@ef50,1000,ok,0.064,0.064,0.065,77.5,77.5,1343930,0.9990,0.9990,0.9990,0.029,0.072,0.094,29393.6,800,

@@ -1,0 +1,48 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: runtime-api
+    image: tracerag-api:0.1.0
+    env_file: .env
+    environment:
+      # paths inside the container (override .env values that assume host layout)
+      TRACERAG_DB_PATH: /data/db/tracerag.db
+      TRACERAG_INDEX_DIR: /data/index
+      TRACERAG_UPLOAD_DIR: /data/uploads
+      TRACERAG_INGEST_ALLOW_DIR: /data/uploads
+    ports:
+      - "8000:8000"
+    volumes:
+      - tracerag-data:/data
+      - model-cache:/home/tracerag/.cache # HF/torch model cache, survives restarts
+    restart: unless-stopped
+    # Resource limits (enable as needed):
+    #   mem_limit: 2g
+    #   cpus: "1.5"
+    # NOTE: never bake secrets into the image or this file; they come from .env only.
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: runtime-dashboard
+    image: tracerag-dashboard:0.1.0
+    env_file: .env
+    environment:
+      TRACERAG_DB_PATH: /data/db/tracerag.db
+      TRACERAG_INDEX_DIR: /data/index
+    ports:
+      - "8501:8501"
+    volumes:
+      - tracerag-data:/data:ro # read-only: dashboard never writes traces/index
+    restart: unless-stopped
+    depends_on:
+      - api
+    #   mem_limit: 1g
+    #   cpus: "1"
+
+volumes:
+  tracerag-data: # SQLite db + index + uploads
+  model-cache: # embedding/reranker/LLM model weights

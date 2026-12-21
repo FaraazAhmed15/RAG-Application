@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-12-11T11:46:57.996027+00:00",
+  "index": "hnsw@ef10",
+  "n": 20000,
+  "status": "ok",
+  "environment": {
+    "cpu_model": "unknown",
+    "cores": 2,
+    "ram_gb": 3.9,
+    "os": "Linux 5.10.134-013.15.kangaroo.al8.x86_64",
+    "python": "3.12.16",
+    "numpy": "2.1.3",
+    "faiss": "1.16.1",
+    "git_commit": "bae82c19b88b626ec945599b07690f54bc95c2be"
+  },
+  "parameters": {
+    "M": 16,
+    "efc": 200,
+    "seed": 42,
+    "k": 10,
+    "cluster_std": 0.05,
+    "clusters": 50,
+    "ef": 10
+  },
+  "result": {
+    "index": "hnsw@ef10",
+    "status": "ok",
+    "vectors_inserted": 19800,
+    "build_seconds": 40.73080748800021,
+    "build_peak_rss_mb": 250.09765625,
+    "steady_rss_mb": 250.09765625,
+    "index_size_bytes": 33095948,
+    "recall": 0.7955,
+    "latency_p50_ms": 0.28336400055195554,
+    "latency_p95_ms": 0.3367454498402367,
+    "latency_p99_ms": 0.3591546793359157,
+    "qps": 3487.1696783848506,
+    "build_seconds_minmax": [
+      40.39002086000073,
+      41.07159411599969
+    ],
+    "recall_minmax": [
+      0.7955,
+      0.7955
+    ],
+    "error": null
+  }
+}

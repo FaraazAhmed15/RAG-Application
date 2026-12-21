@@ -1,0 +1,3 @@
+n_shards,docs,chunks,k,recall,p50_ms,p95_ms,build_s,per_shard_rss_mb,unsharded_p50_ms,unsharded_p95_ms
+1,500,1000,10,1.0000,1.117,1.721,0.017,0.77,0.787,1.059
+2,500,1000,10,1.0000,1.381,1.546,0.038,0.71,0.945,1.040
