@@ -258,14 +258,14 @@ def _seq(chunk_id: str) -> int | None:
         return None
 
 
-def _metrics(trace: Trace, gold_seqs: set[int]) -> dict[str, float]:
+def _metrics(trace: Trace, gold: set[str]) -> dict[str, float]:
     from tracerag.eval.metrics import mrr
 
     m: dict[str, float] = {}
     for k in METRIC_KS:
-        m[f"recall@{k}"] = recall_at_k(trace.retrieved_ids, gold_seqs, k)
-    m["mrr"] = mrr(trace.retrieved_ids, gold_seqs)
-    m["ndcg@10"] = ndcg_at_k(trace.retrieved_ids, gold_seqs, 10)
+        m[f"recall@{k}"] = recall_at_k(trace.retrieved_ids, gold, k)
+    m["mrr"] = mrr(trace.retrieved_ids, gold)
+    m["ndcg@10"] = ndcg_at_k(trace.retrieved_ids, gold, 10)
     return m
 
 
@@ -343,7 +343,6 @@ def run_eval(
             for c in chunks_by_doc.get(_source_of(it, documents), [])
             if _seq(c.id) in mapping.chunk_ids
         ]
-        gold_seqs = set(mapping.chunk_ids)
         verdict = reason = None
         faith: float | None = None
         try:
@@ -367,7 +366,7 @@ def run_eval(
             gold_chunk_ids=gold_ids,
             retrieved_ids=list(trace.retrieved_ids),
             reranked_ids=list(trace.reranked_ids),
-            metrics=_metrics(trace, gold_seqs),
+            metrics=_metrics(trace, set(gold_ids)),
             verdict=verdict,
             reason=reason or "",
             faithfulness=faith,

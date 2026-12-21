@@ -1,0 +1,11 @@
+{
+  "index_version": "7ef47e7a8939d936",
+  "embedding_model": "eval",
+  "vector_type": "BruteForceIndex",
+  "n_docs": 120,
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "created_at": "2026-12-21T08:30:36.667008+00:00"
+}

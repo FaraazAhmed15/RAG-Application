@@ -1,0 +1,93 @@
+{
+  "run_id": "5d88113e0fed",
+  "config": {
+    "chunk_size": 512,
+    "chunk_overlap": 64,
+    "mode": "hybrid",
+    "rerank": true,
+    "ef_search": 50,
+    "tuned_on_test": false
+  },
+  "config_hash": "5062df2e7836bc0a",
+  "index_version": "7ef47e7a8939d936",
+  "split": "dev",
+  "models": {
+    "llm": "gemma3:4b"
+  },
+  "n_questions": 16,
+  "by_type": {
+    "ALL": {
+      "n": 16.0,
+      "mrr": 0.1812,
+      "ndcg@10": 0.3696,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@5": 0.4375,
+      "gold_term_recall": 0.1771,
+      "faithfulness": 1.0,
+      "abstain_rate": 0.0,
+      "latency_ms_mean": 477.6
+    },
+    "factoid": {
+      "n": 16.0,
+      "mrr": 0.1812,
+      "ndcg@10": 0.3696,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@5": 0.4375,
+      "gold_term_recall": 0.1771,
+      "faithfulness": 1.0,
+      "abstain_rate": 0.0,
+      "latency_ms_mean": 477.6
+    }
+  },
+  "failure_breakdown": {
+    "PASS": 10,
+    "GENERATION": 6
+  },
+  "aggregates": {
+    "recall@10": {
+      "mean": 1.0,
+      "ci95_lo": 1.0,
+      "ci95_hi": 1.0,
+      "n": 16
+    },
+    "faithfulness": {
+      "mean": 1.0,
+      "ci95_lo": 1.0,
+      "ci95_hi": 1.0,
+      "n": 16
+    },
+    "abstention": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_abstain_rate": 0.0
+    },
+    "failure_breakdown": {
+      "overall": {
+        "GENERATION": {
+          "count": 6,
+          "pct": 37.5
+        },
+        "PASS": {
+          "count": 10,
+          "pct": 62.5
+        }
+      },
+      "by_type": {
+        "factoid": {
+          "GENERATION": {
+            "count": 6,
+            "pct": 37.5
+          },
+          "PASS": {
+            "count": 10,
+            "pct": 62.5
+          }
+        }
+      }
+    },
+    "p95_retrieval_ms": 3132.8457459985657
+  },
+  "judge_parse_failures": 0
+}
